@@ -90,6 +90,7 @@ macOS 没有公开的「跳到第 N 个空间」API，`wmctrl -s N` 通过模拟
 - 输出格式兼容 Linux `wmctrl`：`wmctrl -l` 为
   `0xID 桌面号 主机名 标题`，加 `-p` 后为
   `0xID 桌面号 PID 主机名 标题`（macOS 没有桌面号，固定输出 `-1`）。
+  其中标题列为 `应用名: 窗口标题`，便于在 counsel 候选里辨识应用，
   因此 Emacs 的 `counsel-wmctrl` 可以直接使用。
 - 桌面操作（切换/移动窗口到指定桌面）受 macOS 私有 API 限制，仅提供
   基于快捷键模拟的空间切换。

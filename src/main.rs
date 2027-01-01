@@ -92,13 +92,14 @@ fn cmd_list(all: bool, show_geometry: bool, show_pid: bool) -> Result<(), String
     let host = hostname();
     for w in &windows {
         // 兼容 Linux wmctrl 输出格式：
-        //   0xID  desktop  [PID]  hostname  title
-        // counsel-wmctrl 的正则依赖这 5 列结构。
+        //   0xID  desktop  [PID]  hostname  APPNAME: title
+        // counsel-wmctrl 的正则依赖这 5 列结构，标题列以「应用名: 标题」
+        // 的形式输出，便于在 counsel 候选里辨识所属应用。
         print!("0x{:08x} -1 ", w.id);
         if show_pid {
             print!("{:>6} ", w.pid);
         }
-        print!("{} {}", host, w.title);
+        print!("{} {}: {}", host, w.app, w.title);
         if show_geometry {
             print!(
                 "  [{}x{}+{}+{}]",
